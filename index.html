@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>طلب حقيبة ظهر - متجر الأناقة</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f8f9fa;
+      padding: 20px;
+    }
+    form {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      max-width: 400px;
+      margin: auto;
+      box-shadow: 0 0 10px #ccc;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      margin-bottom: 20px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+    }
+    button {
+      background-color: #007bff;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    .success, .error {
+      text-align: center;
+      font-weight: bold;
+      margin-top: 15px;
+    }
+    .success { color: green; }
+    .error { color: red; }
+  </style>
+</head>
+<body>
+
+  <h2 style="text-align:center;">نموذج طلب حقيبة ظهر</h2>
+
+  <form name="order-form">
+    <label>الاسم الكامل:</label>
+    <input type="text" name="name" required>
+
+    <label>رقم الهاتف:</label>
+    <input type="text" name="phone" required>
+
+    <label>العنوان:</label>
+    <textarea name="address" required></textarea>
+
+    <label>المنتج:</label>
+    <input type="text" name="product" value="حقيبة ظهر" readonly>
+
+    <label>السعر:</label>
+    <input type="text" name="price" value="2500 DA" readonly>
+
+    <button type="submit">إرسال الطلب</button>
+
+    <div class="success" style="display:none;">✅ تم إرسال الطلب بنجاح</div>
+    <div class="error" style="display:none;">❌ حدث خطأ أثناء الإرسال</div>
+  </form>
+
+  <script>
+    const scriptURL = "https://script.google.com/macros/s/AKfycbyVv5NZS3S53djR-o6GHAwC-1X3rmQep23K1CuSos9OB7Qhqsm8jADNWsmGyiRlb8lgQQ/exec";
+    const form = document.forms["order-form"];
+    const successMsg = document.querySelector(".success");
+    const errorMsg = document.querySelector(".error");
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      fetch(scriptURL, { method: "POST", body: new FormData(form) })
+        .then(response => {
+          successMsg.style.display = "block";
+          errorMsg.style.display = "none";
+          form.reset();
+        })
+        .catch(error => {
+          errorMsg.style.display = "block";
+          successMsg.style.display = "none";
+        });
+    });
+  </script>
+
+</body>
+</html>
